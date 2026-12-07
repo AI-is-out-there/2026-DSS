@@ -1,0 +1,49 @@
+\begin{thebibliography}{1}
+\def\selectlanguageifdefined#1{
+\expandafter\ifx\csname date#1\endcsname\relax
+\else\language\csname l@#1\endcsname\fi}
+\ifx\undefined\url\def\url#1{{\small #1}}\else\fi
+\ifx\undefined\BibUrl\def\BibUrl#1{\url{#1}}\else\fi
+\ifx\undefined\BibAnnote\long\def\BibAnnote#1{}\else\fi
+\ifx\undefined\BibEmph\def\BibEmph#1{\emph{#1}}\else\fi
+
+\bibitem{intro}
+\selectlanguageifdefined{russian}
+Системы поддержки принятия решений.
+  Вводная лекция курса ИУ6. ---
+\newblock 2026. ---
+\newblock МГТУ им. Н. Э. Баумана. С. 5, 8, 10--13.
+
+\bibitem{signal}
+\selectlanguageifdefined{russian}
+Системы поддержки принятия решений. Лекция
+  2: анализ сигналов. ---
+\newblock 2026. ---
+\newblock МГТУ им. Н. Э. Баумана. С. 7--17, 43--46.
+
+\bibitem{mitdb}
+\selectlanguageifdefined{english}
+{MIT-BIH Arrhythmia Database} (version 1.0.0). ---
+\newblock G. B. Moody, R. G. Mark; PhysioNet. ---
+\newblock 2005. ---
+\newblock DOI: 10.13026/C2F305.
+
+\bibitem{moody}
+\selectlanguageifdefined{english}
+\BibEmph{Moody,~G.~B.} The impact of the {MIT-BIH Arrhythmia Database}~/
+  G.~B.~Moody, R.~G.~Mark~// \BibEmph{IEEE Engineering in Medicine and Biology
+  Magazine}. ---
+\newblock 2001. ---
+\newblock Vol.~20, no.~3. ---
+\newblock Pp.~45--50. ---
+\newblock DOI: 10.1109/51.932724.
+
+\bibitem{gnn}
+\selectlanguageifdefined{russian}
+Системы поддержки принятия решений. Лекция
+  7: графовые нейронные сети. ---
+\newblock 2026. ---
+\newblock МГТУ им. Н. Э. Баумана. С. 7--8 (метрики
+  классификации).
+
+\end{thebibliography}

@@ -1,0 +1,27 @@
+% На основе Template_GOST_7_32_2001.zip из репозитория курса 2026-DSS.
+\documentclass[utf8x]{G7-32}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\input{preamble.inc}
+\input{listings.inc}
+\input{macros.inc}
+\usepackage{placeins}
+\begin{document}
+\frontmatter
+\input{01-title}
+\include{00-abstract}
+\tableofcontents
+\include{10-defines}
+\include{11-abbrev}
+\include{12-intro}
+\mainmatter
+\include{20-analysis}
+\include{30-design}
+\include{40-impl}
+\include{50-research}
+\backmatter
+\include{80-conclusion}
+\include{81-biblio}
+\appendix
+\include{90-appendix1}
+\end{document}
