@@ -1,0 +1,41 @@
+{
+  "scope": "Moscow federal city, OSM relation 102269",
+  "area_km2": 2561.233647735,
+  "crs": "EPSG:32637",
+  "cell_m": 250,
+  "counts": {
+    "parking": 3122,
+    "residential": 75576,
+    "metro_mcc": 307,
+    "rail": 153,
+    "bus_stop": 14136,
+    "education": 671,
+    "shopping": 609,
+    "office": 12655,
+    "park": 1578,
+    "sport": 12286,
+    "public_space": 683,
+    "cycling": 4345,
+    "walking": 399063,
+    "motorway": 1721,
+    "water": 3302,
+    "restricted": 10644
+  },
+  "grid_cells": 42665,
+  "demand_points": 15981,
+  "candidates": 58392,
+  "total_demand_weight": 194545.0,
+  "demand_cap": 291.0,
+  "coverage_radii_m": [
+    200,
+    300,
+    500
+  ],
+  "baseline_weighted_coverage": {
+    "200": 0.27127913850266006,
+    "300": 0.4054640314580174,
+    "500": 0.5765041507106325
+  },
+  "distance_model": "Euclidean; no routing; conflict matrix includes diagonal and <= threshold",
+  "empty_categories": []
+}

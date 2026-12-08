@@ -1,0 +1,27 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Большие воспроизводимые исходные файлы OSM (не коммитить)
+code/data/raw/*.pbf
+code/data/raw/*.gpkg
+code/data/raw/*.part
+code/outputs/smoke/
+
+# Временные файлы LaTeX (PDF отчёта сохраняется)
+latex-report/*.aux
+latex-report/*.log
+latex-report/*.toc
+latex-report/*.out
+latex-report/*.lof
+latex-report/*.lot
+latex-report/*.fls
+latex-report/*.fdb_latexmk
+latex-report/*.synctex.gz
+latex-report/*.bbl
+latex-report/*.blg

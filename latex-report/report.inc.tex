@@ -1,0 +1,20 @@
+% Дополнения к оригинальной преамбуле для перенесённого отчёта.
+\usepackage{booktabs,tabularx,float}
+\usepackage{xurl}
+
+% Шрифты: PT Astra Serif при наличии системной установки.
+% Если шрифт отсутствует, используются CM Unicode, выбранные классом [cm].
+\IfFontExistsTF{PT Astra Serif}{%
+  \setmainfont[Ligatures=TeX]{PT Astra Serif}%
+  \renewfontfamily\cyrillicfont[Ligatures=TeX]{PT Astra Serif}%
+}{}
+
+\graphicspath{{figures/}}
+\newcommand{\fig}[4][0.94]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1\textwidth,height=0.46\textheight,keepaspectratio]{#2}
+    \caption{#3}\label{#4}
+  \end{figure}%
+}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}

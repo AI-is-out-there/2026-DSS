@@ -1,0 +1,50 @@
+{
+  "raw": {
+    "sha256": "3b85a00a23e0016e38652500c12c70e8922b752772bedae311ae77280a433fa6",
+    "boundary_relation": 102269,
+    "code_hash": "ad38e549b299a214bb1d48b63d499919f6b3006da74dd8a31c7555d714c5ed0c"
+  },
+  "config": {
+    "spatial": {
+      "crs": "EPSG:32637",
+      "cell_m": 250,
+      "feature_radius_m": 500,
+      "transit_decay_m": 400,
+      "cycling_decay_m": 250,
+      "walk_sample_m": 150,
+      "snap_max_m": 100,
+      "candidate_bin_m": 100,
+      "candidate_min_m": 100,
+      "existing_exclusion_m": 50,
+      "motorway_buffer_m": 20,
+      "demand_support_m": 500,
+      "normalization_quantile": 0.95
+    },
+    "weights": {
+      "residential": 1.0,
+      "education": 5.0,
+      "shopping": 5.0,
+      "office": 3.0,
+      "park": 3.0,
+      "sport": 3.0,
+      "public_space": 2.0,
+      "metro_mcc": 8.0,
+      "rail": 6.0,
+      "bus_stop": 2.0
+    },
+    "transit_weights": {
+      "metro_mcc": 0.5,
+      "rail": 0.3,
+      "bus_stop": 0.2
+    },
+    "R": 300,
+    "radii": [
+      200,
+      300,
+      500
+    ],
+    "min_new_distance_m": 200
+  },
+  "smoke": false,
+  "code_hash": "f30ed54d335d4240a6b334209bbdec76065ae1ea36bdc16c0a88429b4b9bcc39"
+}
