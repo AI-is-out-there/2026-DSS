@@ -1,0 +1,44 @@
+{
+  "scope": "smoke central 4x4km",
+  "area_km2": 16.0,
+  "crs": "EPSG:32637",
+  "cell_m": 250,
+  "counts": {
+    "parking": 472,
+    "residential": 1567,
+    "metro_mcc": 28,
+    "rail": 0,
+    "bus_stop": 273,
+    "education": 60,
+    "shopping": 15,
+    "office": 2245,
+    "park": 128,
+    "sport": 183,
+    "public_space": 81,
+    "cycling": 204,
+    "walking": 19939,
+    "motorway": 0,
+    "water": 40,
+    "restricted": 481
+  },
+  "grid_cells": 289,
+  "demand_points": 280,
+  "candidates": 731,
+  "total_demand_weight": 10542.0,
+  "demand_cap": 727.0,
+  "coverage_radii_m": [
+    200,
+    300,
+    500
+  ],
+  "baseline_weighted_coverage": {
+    "200": 0.8814266742553595,
+    "300": 0.9669891861126921,
+    "500": 0.9998102826788086
+  },
+  "distance_model": "Euclidean; no routing; conflict matrix includes diagonal and <= threshold",
+  "empty_categories": [
+    "rail",
+    "motorway"
+  ]
+}

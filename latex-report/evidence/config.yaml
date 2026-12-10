@@ -1,0 +1,49 @@
+source:
+  url: https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow.osm.pbf
+  checksum_url: https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow.osm.pbf.md5
+  state_url: https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow.state.txt
+  boundary_relation: 102269
+spatial:
+  crs: EPSG:32637
+  cell_m: 250
+  feature_radius_m: 500
+  transit_decay_m: 400
+  cycling_decay_m: 250
+  walk_sample_m: 150
+  snap_max_m: 100
+  candidate_bin_m: 100
+  candidate_min_m: 100
+  existing_exclusion_m: 50
+  motorway_buffer_m: 20
+  demand_support_m: 500
+  normalization_quantile: 0.95
+weights:
+  residential: 1.0
+  education: 5.0
+  shopping: 5.0
+  office: 3.0
+  park: 3.0
+  sport: 3.0
+  public_space: 2.0
+  metro_mcc: 8.0
+  rail: 6.0
+  bus_stop: 2.0
+transit_weights:
+  metro_mcc: 0.5
+  rail: 0.3
+  bus_stop: 0.2
+experiment:
+  K: 500
+  R: 300
+  min_new_distance_m: 200
+  alpha: 0.5
+  linear_weights: [0.35, 0.20, 0.15, 0.30]
+  K_values: [50, 100, 250, 500, 1000, 2000]
+  coverage_targets: [0.60, 0.70, 0.80, 0.90]
+  R_values: [200, 300, 500]
+  alpha_values: [0, 0.25, 0.5, 0.75, 1]
+  weight_scenarios:
+    equal: [0.25, 0.25, 0.25, 0.25]
+    demand: [0.55, 0.15, 0.10, 0.20]
+    transit: [0.25, 0.45, 0.10, 0.20]
+    gap: [0.25, 0.15, 0.10, 0.50]

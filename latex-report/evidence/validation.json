@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "Moscow federal city, OSM relation 102269",
+  "candidates": 58392,
+  "demand_points": 15981,
+  "existing_parking": 3122,
+  "coverage_matrices": [
+    200,
+    300,
+    500
+  ]
+}
