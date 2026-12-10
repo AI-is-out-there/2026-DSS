@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "parking": 3122,
+    "residential": 75576,
+    "metro_mcc": 307,
+    "rail": 153,
+    "bus_stop": 14136,
+    "education": 671,
+    "shopping": 609,
+    "office": 12655,
+    "park": 1578,
+    "sport": 12286,
+    "public_space": 683,
+    "cycling": 4345,
+    "walking": 399063,
+    "motorway": 1721,
+    "water": 3302,
+    "restricted": 10644
+  },
+  "geometry_errors": {
+    "way": 60,
+    "area": 4
+  },
+  "boundary_relation": 102269
+}

@@ -1,0 +1,10 @@
+{
+  "source": "https://download.openstreetmap.fr/extracts/russia/central_federal_district/moscow.osm.pbf",
+  "downloaded_utc": "2026-12-07T21:06:30.122490+00:00",
+  "snapshot_timestamp": "sequenceNumber=7404146\ntimestamp=2026-12-07T00\\:09\\:21Z",
+  "md5": "c482e68a9ae695ad1eb60fe6f3dc755e",
+  "sha256": "3b85a00a23e0016e38652500c12c70e8922b752772bedae311ae77280a433fa6",
+  "bytes": 112004387,
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors"
+}

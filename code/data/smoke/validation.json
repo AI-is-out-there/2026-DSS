@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "smoke central 4x4km",
+  "candidates": 731,
+  "demand_points": 280,
+  "existing_parking": 472,
+  "coverage_matrices": [
+    200,
+    300,
+    500
+  ]
+}
