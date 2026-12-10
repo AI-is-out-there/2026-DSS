@@ -1,0 +1,536 @@
+{
+  "clean": {
+    "correlation": {
+      "queries": 288,
+      "none": 1.0,
+      "spectral": 1.0,
+      "wavelet": 1.0
+    },
+    "fingerprint": {
+      "queries": 288,
+      "none": 1.0,
+      "spectral": 1.0,
+      "wavelet": 1.0
+    }
+  },
+  "noisy": {
+    "correlation": {
+      "white": {
+        "queries": 2880,
+        "none": 0.7131944444444445,
+        "spectral": 0.7909722222222222,
+        "wavelet": 0.4309027777777778
+      },
+      "hum": {
+        "queries": 2880,
+        "none": 0.9763888888888889,
+        "spectral": 0.9993055555555556,
+        "wavelet": 0.8690972222222222
+      },
+      "speech": {
+        "queries": 2880,
+        "none": 0.8131944444444444,
+        "spectral": 0.85625,
+        "wavelet": 0.6611111111111111
+      },
+      "music": {
+        "queries": 2880,
+        "none": 0.7777777777777778,
+        "spectral": 0.8288194444444444,
+        "wavelet": 0.5920138888888888
+      }
+    },
+    "fingerprint": {
+      "white": {
+        "queries": 2880,
+        "none": 0.8506944444444444,
+        "spectral": 0.8486111111111111,
+        "wavelet": 0.8368055555555556
+      },
+      "hum": {
+        "queries": 2880,
+        "none": 1.0,
+        "spectral": 1.0,
+        "wavelet": 0.9993055555555556
+      },
+      "speech": {
+        "queries": 2880,
+        "none": 0.9864583333333333,
+        "spectral": 0.9854166666666667,
+        "wavelet": 0.9767361111111111
+      },
+      "music": {
+        "queries": 2880,
+        "none": 0.9402777777777778,
+        "spectral": 0.9423611111111111,
+        "wavelet": 0.9309027777777777
+      }
+    }
+  },
+  "duration_at_snr_raw": {
+    "correlation": {
+      "20": {
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "10": {
+        "3": 0.9661458333333334,
+        "5": 0.9739583333333334,
+        "10": 0.984375
+      },
+      "0": {
+        "3": 0.8333333333333334,
+        "5": 0.8502604166666666,
+        "10": 0.9049479166666666
+      },
+      "-5": {
+        "3": 0.6848958333333334,
+        "5": 0.7122395833333334,
+        "10": 0.7734375
+      },
+      "-10": {
+        "3": 0.4934895833333333,
+        "5": 0.5247395833333334,
+        "10": 0.6002604166666666
+      }
+    },
+    "fingerprint": {
+      "20": {
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "10": {
+        "3": 0.99609375,
+        "5": 0.99609375,
+        "10": 1.0
+      },
+      "0": {
+        "3": 0.9609375,
+        "5": 0.9700520833333334,
+        "10": 0.9908854166666666
+      },
+      "-5": {
+        "3": 0.9010416666666666,
+        "5": 0.9401041666666666,
+        "10": 0.97265625
+      },
+      "-10": {
+        "3": 0.7200520833333334,
+        "5": 0.8125,
+        "10": 0.9049479166666666
+      }
+    }
+  },
+  "aggregate_effects": [
+    {
+      "recognizer": "correlation",
+      "noise": "all_noise",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 11520,
+      "tracks": 24,
+      "accuracy_raw": 0.8201388888888889,
+      "accuracy_filtered": 0.8688368055555555,
+      "delta_pp": 4.869791666666667,
+      "ci_low_pp": 3.5503472222222223,
+      "ci_high_pp": 6.328559027777775,
+      "fixed": 574,
+      "broken": 13,
+      "si_sdr_delta_median_db": -0.10722500000000029
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "all_noise",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 11520,
+      "tracks": 24,
+      "accuracy_raw": 0.8201388888888889,
+      "accuracy_filtered": 0.63828125,
+      "delta_pp": -18.18576388888889,
+      "ci_low_pp": -23.28125,
+      "ci_high_pp": -13.437065972222223,
+      "fixed": 45,
+      "broken": 2140,
+      "si_sdr_delta_median_db": -0.10843000000000039
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "clean",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 288,
+      "tracks": 24,
+      "accuracy_raw": 1.0,
+      "accuracy_filtered": 1.0,
+      "delta_pp": 0.0,
+      "ci_low_pp": 0.0,
+      "ci_high_pp": 0.0,
+      "fixed": 0,
+      "broken": 0,
+      "si_sdr_delta_median_db": null
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "clean",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 288,
+      "tracks": 24,
+      "accuracy_raw": 1.0,
+      "accuracy_filtered": 1.0,
+      "delta_pp": 0.0,
+      "ci_low_pp": 0.0,
+      "ci_high_pp": 0.0,
+      "fixed": 0,
+      "broken": 0,
+      "si_sdr_delta_median_db": null
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "hum",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.9763888888888889,
+      "accuracy_filtered": 0.9993055555555556,
+      "delta_pp": 2.2916666666666665,
+      "ci_low_pp": 0.0,
+      "ci_high_pp": 6.736111111111111,
+      "fixed": 66,
+      "broken": 0,
+      "si_sdr_delta_median_db": 6.9962
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "hum",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.9763888888888889,
+      "accuracy_filtered": 0.8690972222222222,
+      "delta_pp": -10.729166666666666,
+      "ci_low_pp": -18.403645833333336,
+      "ci_high_pp": -3.9930555555555554,
+      "fixed": 0,
+      "broken": 309,
+      "si_sdr_delta_median_db": -0.44428
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "music",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.7777777777777778,
+      "accuracy_filtered": 0.8288194444444444,
+      "delta_pp": 5.104166666666667,
+      "ci_low_pp": 3.576388888888889,
+      "ci_high_pp": 6.5625,
+      "fixed": 152,
+      "broken": 5,
+      "si_sdr_delta_median_db": -0.41554999999999975
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "music",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.7777777777777778,
+      "accuracy_filtered": 0.5920138888888888,
+      "delta_pp": -18.57638888888889,
+      "ci_low_pp": -22.118055555555554,
+      "ci_high_pp": -14.790798611111116,
+      "fixed": 3,
+      "broken": 538,
+      "si_sdr_delta_median_db": -0.22978999999999994
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "speech",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.8131944444444444,
+      "accuracy_filtered": 0.85625,
+      "delta_pp": 4.305555555555555,
+      "ci_low_pp": 2.7430555555555554,
+      "ci_high_pp": 6.006944444444445,
+      "fixed": 130,
+      "broken": 6,
+      "si_sdr_delta_median_db": -0.6708200000000004
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "speech",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.8131944444444444,
+      "accuracy_filtered": 0.6611111111111111,
+      "delta_pp": -15.208333333333334,
+      "ci_low_pp": -20.696180555555554,
+      "ci_high_pp": -9.650173611111127,
+      "fixed": 36,
+      "broken": 474,
+      "si_sdr_delta_median_db": -0.039355
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "white",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.7131944444444445,
+      "accuracy_filtered": 0.7909722222222222,
+      "delta_pp": 7.777777777777778,
+      "ci_low_pp": 5.208333333333334,
+      "ci_high_pp": 10.45138888888889,
+      "fixed": 226,
+      "broken": 2,
+      "si_sdr_delta_median_db": 0.4818850000000001
+    },
+    {
+      "recognizer": "correlation",
+      "noise": "white",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.7131944444444445,
+      "accuracy_filtered": 0.4309027777777778,
+      "delta_pp": -28.229166666666668,
+      "ci_low_pp": -37.11805555555556,
+      "ci_high_pp": -19.618055555555554,
+      "fixed": 6,
+      "broken": 819,
+      "si_sdr_delta_median_db": 2.768655
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "all_noise",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 11520,
+      "tracks": 24,
+      "accuracy_raw": 0.9443576388888889,
+      "accuracy_filtered": 0.9440972222222223,
+      "delta_pp": -0.026041666666666668,
+      "ci_low_pp": -0.22569444444444442,
+      "ci_high_pp": 0.1909722222222222,
+      "fixed": 82,
+      "broken": 85,
+      "si_sdr_delta_median_db": -0.10722500000000029
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "all_noise",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 11520,
+      "tracks": 24,
+      "accuracy_raw": 0.9443576388888889,
+      "accuracy_filtered": 0.9359375,
+      "delta_pp": -0.8420138888888888,
+      "ci_low_pp": -1.4325086805555556,
+      "ci_high_pp": -0.18229166666666666,
+      "fixed": 108,
+      "broken": 205,
+      "si_sdr_delta_median_db": -0.10843000000000039
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "clean",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 288,
+      "tracks": 24,
+      "accuracy_raw": 1.0,
+      "accuracy_filtered": 1.0,
+      "delta_pp": 0.0,
+      "ci_low_pp": 0.0,
+      "ci_high_pp": 0.0,
+      "fixed": 0,
+      "broken": 0,
+      "si_sdr_delta_median_db": null
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "clean",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 288,
+      "tracks": 24,
+      "accuracy_raw": 1.0,
+      "accuracy_filtered": 1.0,
+      "delta_pp": 0.0,
+      "ci_low_pp": 0.0,
+      "ci_high_pp": 0.0,
+      "fixed": 0,
+      "broken": 0,
+      "si_sdr_delta_median_db": null
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "hum",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 1.0,
+      "accuracy_filtered": 1.0,
+      "delta_pp": 0.0,
+      "ci_low_pp": 0.0,
+      "ci_high_pp": 0.0,
+      "fixed": 0,
+      "broken": 0,
+      "si_sdr_delta_median_db": 6.9962
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "hum",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 1.0,
+      "accuracy_filtered": 0.9993055555555556,
+      "delta_pp": -0.06944444444444445,
+      "ci_low_pp": -0.1736111111111111,
+      "ci_high_pp": 0.0,
+      "fixed": 0,
+      "broken": 2,
+      "si_sdr_delta_median_db": -0.44428
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "music",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.9402777777777778,
+      "accuracy_filtered": 0.9423611111111111,
+      "delta_pp": 0.20833333333333334,
+      "ci_low_pp": -0.2777777777777778,
+      "ci_high_pp": 0.6944444444444444,
+      "fixed": 25,
+      "broken": 19,
+      "si_sdr_delta_median_db": -0.41554999999999975
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "music",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.9402777777777778,
+      "accuracy_filtered": 0.9309027777777777,
+      "delta_pp": -0.9375,
+      "ci_low_pp": -2.2222222222222223,
+      "ci_high_pp": 0.4166666666666667,
+      "fixed": 23,
+      "broken": 50,
+      "si_sdr_delta_median_db": -0.22978999999999994
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "speech",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.9864583333333333,
+      "accuracy_filtered": 0.9854166666666667,
+      "delta_pp": -0.10416666666666667,
+      "ci_low_pp": -0.6597222222222222,
+      "ci_high_pp": 0.2777777777777778,
+      "fixed": 7,
+      "broken": 10,
+      "si_sdr_delta_median_db": -0.6708200000000004
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "speech",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.9864583333333333,
+      "accuracy_filtered": 0.9767361111111111,
+      "delta_pp": -0.9722222222222222,
+      "ci_low_pp": -2.083333333333333,
+      "ci_high_pp": 0.1388888888888889,
+      "fixed": 12,
+      "broken": 40,
+      "si_sdr_delta_median_db": -0.039355
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "white",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "spectral",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.8506944444444444,
+      "accuracy_filtered": 0.8486111111111111,
+      "delta_pp": -0.20833333333333334,
+      "ci_low_pp": -0.8680555555555556,
+      "ci_high_pp": 0.5208333333333333,
+      "fixed": 50,
+      "broken": 56,
+      "si_sdr_delta_median_db": 0.4818850000000001
+    },
+    {
+      "recognizer": "fingerprint",
+      "noise": "white",
+      "snr_db": "",
+      "seconds": "",
+      "processing": "wavelet",
+      "queries": 2880,
+      "tracks": 24,
+      "accuracy_raw": 0.8506944444444444,
+      "accuracy_filtered": 0.8368055555555556,
+      "delta_pp": -1.3888888888888888,
+      "ci_low_pp": -2.638888888888889,
+      "ci_high_pp": 0.1397569444444397,
+      "fixed": 73,
+      "broken": 113,
+      "si_sdr_delta_median_db": 2.768655
+    }
+  ]
+}
