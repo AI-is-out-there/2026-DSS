@@ -1,0 +1,3 @@
+# Versions used for the included figures; compatible newer versions may work.
+numpy==2.3.5
+matplotlib==3.10.8

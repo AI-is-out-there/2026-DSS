@@ -1,0 +1,309 @@
+% This package designed and commented in Russian (utf-8 encoding).
+% Лицензия GNU GPL v2 и совместимые.
+% Автор - Алексей Томин, с помощью latex-gost-request@ice.ru, alxt@yandex.ru.
+% Дальнейшая разработка - Михаил Конник (mydebianblog@gmail.com),
+% Ivan Zakharyaschev <imz@altlinux.org>.
+% Источник и изменения переноса: TEMPLATE.md.
+\ProvidesPackage{G7-32}[2015/11/01 v2.00 Titles for GOST 7.32-2001]
+\newcommand*{\No}{\textnumero}
+\renewcommand\GostTitleStyle{%
+    \hyphenpenalty=10000%
+    \bfseries%
+}%
+\renewcommand\Gost@StructChapterStyle{
+    \hyphenpenalty=10000%
+    \bfseries\centering\MakeUppercase%
+}
+\renewcommand\Gost@MainChapterStyle{%
+    \hyphenpenalty=10000%
+    \bfseries%
+}%
+\newcommand\Executors{%
+ \chapter*{Список~%
+           исполнителей}%
+}%
+\newcommand\Referat{%
+ \chapter*{Реферат}%
+}%
+\addto\captionsrussian{%
+ \def\contentsname{%
+  Содержание}%
+ \def\bibname{%
+  Список~
+  использованных~
+  источников}%
+}
+\newcommand\NormRefs{%
+ \chapter*{Нормативные~%
+           ссылки}%
+           В настоящем отчете о НИР использованы ссылки на следующие стандарты.
+           \vspace{1ex}
+}
+\newenvironment{abstract}{%
+ \Referat%
+}{}
+\providecommand{\DefinesIntro}{В настоящем отчете о НИР применяют следующие термины с соответствующими определениями.}
+\newcommand\Defines{%
+    \newpage
+    \section*{\centering ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ}%
+    \renewcommand\section{\@startsection {section}{1}{\parindent}%
+    {\parskip}
+    {\parskip}
+    {\normalfont}}
+    \section*{\DefinesIntro}
+}%
+\newcommand\Abbreviations{%
+ \chapter*{Перечень сокращений и обозначений}%
+}
+\newcommand\Introduction{%
+ \chapter{Введение}%
+}
+\newcommand\Conclusion{%
+ \chapter{Заключение}%
+}
+\newcommand*\personalSignature[2]{%
+  \par\noindent
+  \makebox[\textwidth]{%
+    \parbox[b]{.4\textwidth}{\raggedright #1}
+    \hfill
+    \parbox[t]{.25\textwidth}{\ulfill\mbox{}}
+    \hfill
+    \parbox[t]{.25\textwidth}{\raggedright #2}
+  }
+}
+\newcommand*\ulfill{\mbox{}\leaders\hrule depth 2pt height -1.5pt\hfill} %
+\newenvironment*{executors}{%
+  \Executors
+  \setlength{\parindent}{0pt}
+}{}
+\newcommand\Nir@UdkName{УДК \makebox[3em]{\ulfill}%
+}
+\newcommand*\NirUdk[1]{\renewcommand\Nir@UdkName{#1}}%
+\newcommand\Nir@No{%
+ \No~госрегистрации \makebox[3em]{\ulfill}%
+}
+\newcommand*\NirGosNo[1]{\renewcommand\Nir@No{#1}}%
+\newcommand\Nir@Ekz{%
+    \vspace{-2ex}                 %
+}
+\newcommand*\NirEkz[1]{\renewcommand\Nir@Ekz{#1}}               %
+\newcommand\Nir@Grif{\vspace{-2ex}}                          %
+\newcommand*\NirGrif[1]{\renewcommand\Nir@Grif{#1}}             %
+\newcommand*\Nir@Confirm{%
+Утверждаю%
+}
+\newcommand*\NirConfirm[1]{\renewcommand\Nir@Confirm{#1}}       %
+\newcommand\Nir@InventarNo{
+ Инв.~\No \makebox[3em]{\ulfill}%
+}
+\newcommand*\NirInventarNo[1]{\renewcommand\Nir@InventarNo{#1}} %
+\newcommand\Nir@OrgLongName{
+    \vspace{1ex}
+\hrule
+\vspace{1ex}
+{\footnotesize предприятие (организация)}
+}
+\newcommand\NirOrgLongName[1]{\renewcommand\Nir@OrgLongName{#1}}
+\newcommand*\Nir@ReportName{%
+ Отчёт%
+}
+\newcommand\NirReportName[1]{\renewcommand\Nir@ReportName{#1}}        %
+\newcommand*\Nir@About{
+ О{} НАУЧНО-%
+ ИССЛЕДОВАТЕЛЬСКОЙ{} %
+ РАБОТЕ%
+}
+\newcommand\NirAbout[1]{\renewcommand\Nir@About{#1}}      %
+\newcommand\Nir@AnnOtchet{ %
+}
+\newcommand*\NirIsAnnotacion[1]{\renewcommand\Nir@AnnOtchet{#1}} %
+\newcommand*\Nir@PartNum{\vspace{-2ex}}     %
+\newcommand\NirPartNum[2]{\renewcommand\Nir@PartNum{#1 #2}}     %
+\newcommand\Nir@Year{\the\year}
+\newcommand*\NirYear[1]{\renewcommand\Nir@Year{#1}} %
+\newcommand\Nir@Town{}
+\newcommand*\NirTown[1]{\renewcommand\Nir@Town{#1}}%
+\newcommand\Nir@BossStamp{
+    \parbox[t]{.49\linewidth}{
+        {\centering\MakeUppercase{\Nir@Confirm} %
+
+        }
+        \vspace{5mm}
+        {\raggedright\Nir@BossPost          %
+
+        }
+        \bigskip
+        \ulfill~\Nir@BossName               %
+
+        \bigskip
+        <<\makebox[3em]{\ulfill}>>~\ulfill~\Nir@Year~г. %
+    }
+}
+\newcommand*\NirBossStamp[1]{\renewcommand\Nir@BossStamp{#1}} %
+\newcommand\Nir@BossPost{
+    \vspace{3ex}
+    \hrule\par \vspace{1ex}
+    \centering\footnotesize головной исполнитель НИР
+}
+\newcommand\Nir@BossName{\makebox[5em]{\ulfill}}
+\newcommand*\NirBoss[3][0.49]{
+    \renewcommand\Nir@BossPost{#2}\renewcommand\Nir@BossName{#3}
+    \renewcommand\Nir@BossStamp{
+        \parbox[t]{#1\linewidth}{
+            {\centering\MakeUppercase{\Nir@Confirm} %
+
+            }
+            \vspace{5mm}
+            {\raggedright\Nir@BossPost          %
+
+            }
+            \bigskip
+            \ulfill~\Nir@BossName               %
+
+            \bigskip
+            <<\makebox[3em]{\ulfill}>>~\ulfill~\Nir@Year~г. %
+        }
+    }
+} %
+\newcommand\Nir@ManagerStamp{\vspace{-2ex}}
+\newcommand\Nir@ManagerPost{
+    \vspace{3ex}
+    \hrule\par \vspace{1ex}
+    \centering\footnotesize научный руководитель НИР
+}
+\newcommand\Nir@ManagerName{\makebox[5em]{\ulfill}}
+\newcommand*\NirManager[3][.49]{
+    \renewcommand\Nir@ManagerPost{#2} \renewcommand\Nir@ManagerName{#3}
+    \renewcommand\Nir@ManagerStamp{
+        \parbox[t]{#1\linewidth}{
+            {\raggedright\Nir@ManagerPost
+
+            }
+            \bigskip
+            \ulfill~\Nir@ManagerName
+
+            \bigskip
+            <<\makebox[3em]{\ulfill}>>~\ulfill~\Nir@Year~г.
+        }
+    }
+} %
+\newcommand*\NirManagerStamp[1]{\renewcommand\Nir@ManagerStamp{#1}} %
+\newcommand\Nir@IspStamp[1]{\vspace{-2ex}}
+\newcommand\Nir@IspPost{
+    \vspace{3ex}
+\hrule\par
+\vspace{1ex}
+\centering\footnotesize ответственный исполнитель
+}
+\newcommand\Nir@IspName{\makebox[5em]{\ulfill}}
+\newcommand*\NirIsp[3][0.49]{
+    \renewcommand\Nir@IspPost{#2}\renewcommand\Nir@IspName{#3}
+    \renewcommand\Nir@IspStamp[1]{
+        \parbox[t]{#1\linewidth}{
+            \raggedright\Nir@IspPost
+
+            }
+            \bigskip
+            \ulfill~\Nir@IspName
+
+            \bigskip
+            <<\makebox[3em]{\ulfill}>>~\ulfill~\Nir@Year~г.
+        }
+} %
+\newcommand*\NirIspStamp[1]{\renewcommand\Nir@IspStamp{#1}}     %
+\newcommand\Nir@Title{\vspace{-2ex}}
+\newcommand\Nir[1]{\renewcommand\Nir@Title{#1}}  %
+\newcommand\Nir@TitleAndSubject{
+    \vspace{5ex}
+\hrule\par\vspace{1ex}
+\centering\footnotesize наименование и шифр НИР\par\vspace{5ex}
+\hrule
+}
+\newcommand\NirSubject[1]{%
+  \renewcommand\Nir@TitleAndSubject{%
+    \Nir@Title
+    \vspace{1ex}
+    \par
+    \NirSubjectModifier{#1}%
+  }%
+}
+\newcommand\NirSubjectModifier{%
+  по~теме:\\
+}
+\newcommand*\NirBareSubject[1]{%
+  \renewcommand\NirSubjectModifier{}%
+}
+\newcommand\intermediatename{промежуточный}
+\newcommand\Nir@StageType{\intermediatename}
+\newcommand\@finalname{заключительный}
+\newcommand*\NirFinal[1][\@finalname]{%
+  \renewcommand\Nir@StageType{#1}%
+}
+\newcommand\NirFinalStage[2][\@finalname]{%
+  \renewcommand\Nir@StageType{#1, #2}%
+} %
+\newcommand\finalname[1]{\renewcommand\@finalname{#1}}          %
+\newcommand\Nir@Code{шифр\,---\,\makebox[6em]{\ulfill}}
+\newcommand*\NirCode[1]{\renewcommand\Nir@Code{#1}} %
+\RequirePackage{etoolbox}%
+\def\beamer@calltheme#1#2#3{%
+    \def\beamer@themelist{#2}%
+    \@for\beamer@themename:=\beamer@themelist\do
+    {\usepackage[{#1}]{#3\beamer@themename}}}
+  \newrobustcmd*\gosttitle[2][]{\beamer@calltheme{#1}{#2}{gosttitle}}
+\def\maketitle{\titlepage}
+\newenvironment*{titlepage}{}{}
+\RequirePackage{mfirstuc}
+\newcommand*\makefirstlc[1]{%
+  \renewcommand*\mfirstucMakeUppercase{\MakeLowercase}%
+  \makefirstuc{#1}%
+  \renewcommand*\mfirstucMakeUppercase{\MakeUppercase}%
+}
+\newcommand*\xmakefirstlc[1]{%
+  \renewcommand*\mfirstucMakeUppercase{\MakeLowercase}%
+  \xmakefirstuc{#1}%
+  \renewcommand*\mfirstucMakeUppercase{\MakeUppercase}%
+}
+\newcommand*\emakefirstlc[1]{%
+  \renewcommand*\mfirstucMakeUppercase{\MakeLowercase}%
+  \emakefirstuc{#1}%
+  \renewcommand*\mfirstucMakeUppercase{\MakeUppercase}%
+}
+\newcommand*\NirStage[3]{%
+  \NirSubject{#3}%
+  \NirFinalStage[#2]{\emakefirstlc{#1}}%
+}
+\newcommand*\nirVirensTitle{%
+  \renewcommand*\NirSubjectModifier{}%
+  \renewcommand*\NirFinalStage[2][\finalname]{%
+    \NirFinal[##1]%
+    \renewcommand*\NirSubjectModifier{\emakefirstlc{##2}~~}%
+  }%
+  \renewcommand*\NirStage[3]{%
+    \NirSubject{##3}%
+    \NirFinalStage[##2]{##1}%
+  }%
+} %
+\RequirePackage[russian]{nomencl}%
+\def\three@digits#1{\ifnum#1>99\else\ifnum#1>9 0\else00\fi\fi\number#1}
+\newcounter{abbrev}%
+\newcommand{\Define}[2]{\nomenclature[X]{#1}{#2.}}%
+\newcommand{\Abbrev}[2]{%
+    \addtocounter{abbrev}{1}%
+    \nomenclature[Y{\three@digits{\value{abbrev}}}]{#1}{#2.}%
+}%
+\renewcommand\nomname{}%
+\renewcommand\nomgroup[1]{%
+    \if#1X%
+        \Defines%
+    \else%
+        \Abbreviations%
+    \fi%
+}%
+\renewcommand\nomlabel[1]{#1 \cdash---\kern-0.4em}%
+\renewcommand\thenomenclature{%
+    \list{}{%
+        \let\makelabel\nomlabel%
+    }%
+}%
+\makenomenclature%

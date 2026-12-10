@@ -1,0 +1,14 @@
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.xdv
+*.nlo
+*.nls
+*.ilg
+*.synctex.gz
+*.lof
+*.lot
+.DS_Store

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "S01",
+    "description": "Дефект нового кода",
+    "cause": "release"
+  },
+  {
+    "id": "S02",
+    "description": "Внешняя деградация PostgreSQL",
+    "cause": "postgres"
+  },
+  {
+    "id": "S03",
+    "description": "Отказ Redis после несвязанного релиза",
+    "cause": "redis"
+  },
+  {
+    "id": "S04",
+    "description": "Ошибка маршрутизации прокси",
+    "cause": "infra"
+  },
+  {
+    "id": "S05",
+    "description": "Перегрузка внешними запросами",
+    "cause": "load"
+  },
+  {
+    "id": "S06",
+    "description": "Совпадение релиза и внешней деградации БД",
+    "cause": "postgres"
+  },
+  {
+    "id": "S07",
+    "description": "Регрессия настроек локального пула",
+    "cause": "release"
+  },
+  {
+    "id": "S08",
+    "description": "Сбой БД при недоступности логов и метрик зависимостей",
+    "cause": "postgres"
+  },
+  {
+    "id": "S09",
+    "description": "Противоречивые слабые признаки; причина не размечена",
+    "cause": null
+  },
+  {
+    "id": "S10",
+    "description": "Умеренная деградация Redis",
+    "cause": "redis"
+  }
+]

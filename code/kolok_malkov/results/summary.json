@@ -1,0 +1,41 @@
+{
+  "metrics": {
+    "known": 9,
+    "correct": 1,
+    "hit3": 1,
+    "accepted": 1,
+    "unknown": 1,
+    "unknown_abstained": 1,
+    "top1": 0.1111111111111111,
+    "recall3": 0.1111111111111111,
+    "coverage": 0.1111111111111111,
+    "selective_accuracy": 1.0,
+    "queries": 10
+  },
+  "crisp": {
+    "known": 9,
+    "correct": 8,
+    "hit3": 8,
+    "accepted": 8,
+    "unknown": 1,
+    "unknown_abstained": 1,
+    "top1": 0.8888888888888888,
+    "recall3": 0.8888888888888888,
+    "coverage": 0.8888888888888888,
+    "selective_accuracy": 1.0,
+    "queries": 40
+  },
+  "fuzzy": {
+    "known": 9,
+    "correct": 8,
+    "hit3": 8,
+    "accepted": 8,
+    "unknown": 1,
+    "unknown_abstained": 1,
+    "top1": 0.8888888888888888,
+    "recall3": 0.8888888888888888,
+    "coverage": 0.8888888888888888,
+    "selective_accuracy": 1.0,
+    "queries": 40
+  }
+}

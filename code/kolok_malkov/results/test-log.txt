@@ -1,0 +1,23 @@
+test_abstention (test_model.ModelTests.test_abstention) ... ok
+test_coincident_release (test_model.ModelTests.test_coincident_release) ... ok
+test_continuous_vs_hard_transition (test_model.ModelTests.test_continuous_vs_hard_transition) ... ok
+test_deploy_after_onset_is_not_support (test_model.ModelTests.test_deploy_after_onset_is_not_support) ... ok
+test_evidence_only_queried_sources (test_model.ModelTests.test_evidence_only_queried_sources) ... ok
+test_future_and_failed_deploy_not_used (test_model.ModelTests.test_future_and_failed_deploy_not_used) ... ok
+test_fuzzy_monotonicity (test_model.ModelTests.test_fuzzy_monotonicity) ... ok
+test_fuzzy_rule_bounds_and_activation (test_model.ModelTests.test_fuzzy_rule_bounds_and_activation) ... ok
+test_label_boundary (test_model.ModelTests.test_label_boundary) ... ok
+test_local_pool (test_model.ModelTests.test_local_pool) ... ok
+test_membership_endpoints (test_model.ModelTests.test_membership_endpoints) ... ok
+test_missing_is_not_zero (test_model.ModelTests.test_missing_is_not_zero) ... ok
+test_missing_metrics (test_model.ModelTests.test_missing_metrics) ... ok
+test_no_truth_leakage_and_no_mutation (test_model.ModelTests.test_no_truth_leakage_and_no_mutation) ... ok
+test_numeric_example (test_model.ModelTests.test_numeric_example) ... ok
+test_partition_of_unity (test_model.ModelTests.test_partition_of_unity) ... ok
+test_reference_summary (test_model.ModelTests.test_reference_summary) ... ok
+test_reproducibility (test_model.ModelTests.test_reproducibility) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.069s
+
+OK
