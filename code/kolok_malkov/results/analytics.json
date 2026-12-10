@@ -1,0 +1,10 @@
+{
+  "variance2": 0.6473332062980337,
+  "baseline_q95": 3.326300770394225,
+  "median_baseline_residual": 0.9308540353667143,
+  "median_current_residual": 1744611.1470025247,
+  "haar_max_abs": 627.6718196016132,
+  "haar_center": -9.5,
+  "dtw_S02_S06": 1.205042555555556,
+  "dtw_S02_S07": 0.2681894999999997
+}

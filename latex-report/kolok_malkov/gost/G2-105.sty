@@ -1,0 +1,720 @@
+% This package designed and commented in Russian (utf-8 encoding).
+% Лицензия GNU GPL v2 и совместимые.
+% Стиль, задающий соответствие документа ГОСТ 2-105-95.
+% Автор - Алексей Томин, с помощью latex-gost-request@ice.ru, alxt@yandex.ru.
+% Дальнейшая разработка - Михаил Конник (mydebianblog@gmail.com),
+% Ivan Zakharyaschev <imz@altlinux.org>, Андрей Спицын.
+% Также дополнялся Иваном Коротковым и Всеволодом Крищенко.
+% Перенос из указанного примера: см. TEMPLATE.md.
+\ProvidesPackage{G2-105}[2015/11/01 v2.00 General reqs. GOST 2.105-95]
+\NeedsTeXFormat{LaTeX2e}
+\RequirePackage{iftex}
+\input{GostBase.clo}
+\pagenumbering{arabic}
+\raggedbottom
+\onecolumn
+\newcommand\@pnumwidth{1.55em}
+\@lowpenalty   51
+\@medpenalty  151
+\@highpenalty 301
+\renewcommand\topfraction{.7}
+\renewcommand\bottomfraction{.3}
+\renewcommand\textfraction{.2}
+\renewcommand\floatpagefraction{.5}
+\setlength\columnsep{10\p@}
+\setlength\columnseprule{0\p@}
+\setlength\lineskip{1\p@}
+\setlength\normallineskip{1\p@}
+\setlength\parskip{0\p@ \@plus \p@}
+\setlength\leftmargini {2.5em}
+\setlength\leftmarginii{2.2em}
+\setlength\labelsep  {.5em}
+\setlength\labelwidth{\leftmargini}\addtolength\labelwidth{-\labelsep}
+\setlength\arraycolsep{5\p@}
+\setlength\tabcolsep{6\p@}
+\setlength\arrayrulewidth{.4\p@}
+\setlength\doublerulesep{2\p@}
+\newif\if@tablesonchapter \@tablesonchapterfalse
+\newif\if@figuresonchapter\@figuresonchapterfalse
+\RequirePackage{lastpage}                   %
+\newcounter{totfigures}
+\newcounter{tottables}
+\newcounter{totappendices}
+\newcounter{totbiblio}
+\setcounter{totfigures}{0}
+\setcounter{tottables}{0}
+\setcounter{totappendices}{0}
+\setcounter{totbiblio}{0}
+\providecommand\totfig{\number\value{totfigures}}%
+\providecommand\tottab{\number\value{tottables}}%
+\providecommand\totapp{\number\value{totappendices}}%
+\providecommand\totbib{\number\value{totbiblio}}%
+\AtEndDocument{%
+  \addtocounter{totfigures}{\value{figure}}%
+  \addtocounter{tottables}{\value{table}}%
+  \ifGost@HaveAppendices%
+  \addtocounter{totappendices}{\value{chapter}}%
+  \fi%
+  \addtocounter{totbiblio}{\value{biblio}}%
+  \immediate\write\@mainaux{%
+    \string\gdef\string\totfig{\number\value{totfigures}}%
+    \string\gdef\string\tottab{\number\value{tottables}}%
+    \string\gdef\string\totapp{\number\value{totappendices}}%
+    \string\gdef\string\totbib{\number\value{totbiblio}}%
+  }%
+}
+\setlength\parindent{12.5mm}
+\newlength\GostAfterTitleSkip    \setlength\GostAfterTitleSkip    {1.2ex}%
+\newlength\GostBetweenTitleSkip  \setlength\GostBetweenTitleSkip  {1.8ex}%
+\newlength\GostBeforTitleSkip    \setlength\GostBeforTitleSkip    {3.2ex}%
+\newlength\GostBeforNoTitleSkip  \setlength\GostBeforNoTitleSkip  {1.0ex}
+\newlength\GostHTitleSpace       \setlength\GostHTitleSpace       {2mm}
+\newlength\GostTitleIndent       \setlength\GostTitleIndent       {\parindent}
+\newlength\Gost@ChapterIndent    \setlength\Gost@ChapterIndent    {\GostTitleIndent}
+\newlength\Gost@MainChapterIndent\setlength\Gost@MainChapterIndent{\parindent}
+\newlength{\Gost@TitleDropSkip}
+ \setlength\Gost@TitleDropSkip{\GostBetweenTitleSkip}
+ \addtolength\Gost@TitleDropSkip{-\GostAfterTitleSkip}
+\newcommand\GostTitleStyle{\normalfont\bfseries}
+\newcommand\Gost@MainChapterStyle{\large}
+\newcommand\Gost@StructChapterStyle{\large\centering}
+\newcommand\Gost@ChapterStyle{\Gost@MainChapterStyle}
+\newcounter{part}
+\newcommand\part{%
+    \clearpage
+  \null\vfil
+  \secdef\@part\@spart}
+\def\@part[#1]#2{%
+    \ifnum \c@secnumdepth >-2\relax
+      \refstepcounter{part}%
+      \addcontentsline{toc}{part}{\partname~\thepart\hspace{1em}#1}%
+    \else
+      \addcontentsline{toc}{part}{#1}%
+    \fi
+    \markboth{}{}%
+    {\centering
+     \interlinepenalty \@M
+     \normalfont
+     \ifnum \c@secnumdepth >-2\relax
+       \huge\bfseries \partname\nobreakspace\thepart
+       \par
+       \vskip 20\p@
+     \fi
+     \Huge \bfseries #2\par}%
+    \@endpart}
+\def\@spart#1{%
+    {\centering
+     \interlinepenalty \@M
+     \normalfont
+     \Huge \bfseries #1\par}%
+    \@endpart}
+\def\@endpart{\vfil\newpage}
+\newcounter{chapter}
+\renewcommand\thechapter{\@arabic\c@chapter}
+\newif\if@breakingbeforechapter\@breakingbeforechaptertrue
+\newcommand\chapter{
+    \if@breakingbeforechapter%
+    \clearpage%
+    \fi%
+    \if@figuresonchapter%
+    {\addtocounter{totfigures}{\value{figure}}}%
+    \setcounter{figure}{0}%
+    \fi%
+    \if@tablesonchapter%
+    {\addtocounter{tottables}{\value{table}}}%
+    \setcounter{table}{0}%
+    \fi%
+    \global\@topnum\z@%
+    \secdef\@chapter\@schapter}
+\def\@chapter[#1]#2{\ifnum \c@secnumdepth >\m@ne
+    \refstepcounter{chapter}%
+    \typeout{\@chapapp\space\thechapter.}%
+    \addcontentsline{toc}{chapter}%
+    {\protect\numberline{\thechapter}#1}%
+    \else
+    \addcontentsline{toc}{chapter}{#1}%
+    \fi
+    \chaptermark{#1}%
+    \addtocontents{lof}{\protect\addvspace{10\p@}}%
+    \addtocontents{lot}{\protect\addvspace{10\p@}}%
+    \@makechapterhead{#2}%
+    \@afterheading
+}
+\newcommand\@makechapterhead[1]{%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+    \hspace{\Gost@ChapterIndent}\Gost@MainChapterStyle%
+        \ifx\@chapapp\@empty%
+            \thechapter\hskip 5\p@%
+        \else%
+            \@chapapp\space\thechapter\hskip 5\p@%
+        \fi
+    \fi
+    \interlinepenalty\@M
+    \Gost@ChapterStyle{#1}\par\nobreak
+    \vspace{\GostAfterTitleSkip}
+  }}
+\def\@schapter#1{
+                   \@makeschapterhead{#1}%
+                   \@afterheading
+                 }
+\def\@makeschapterhead#1{%
+  {\parindent \z@ \raggedright
+    \hspace{\Gost@ChapterIndent}\GostTitleStyle\Gost@ChapterStyle \@chapapp\space
+    \Gost@ChapterStyle{#1}
+    \par
+
+  }}
+\def\@chapapp{} %
+\newcommand*\chaptermark[1]{}
+\newcommand*\apart[2]{\chapter {#2\label{#1}}}
+\newcommand*\cpart[2]{\chapter*{#2\label{#1}}}
+\newcounter{section}[chapter]
+\renewcommand\thesection{\thechapter.\@arabic\c@section}
+\newcommand\section{%
+ \@startsection{section}{1}%
+ {\GostTitleIndent}{\GostBeforTitleSkip}{\GostAfterTitleSkip}%
+ {\GostTitleStyle}%
+}
+\newcommand*{\asubpart}[2]{\section{#2\label{#1}}}
+\newcounter{subsection}[section]
+\renewcommand\thesubsection{\thesection.\@arabic\c@subsection}
+\newcommand\subsection{%
+ \@startsection{subsection}{2}%
+ {\GostTitleIndent}{\GostBeforTitleSkip}{\GostAfterTitleSkip}%
+ {\GostTitleStyle}%
+}
+\newcommand*{\apara}[2]{\subsection{#2\label{#1}}}
+\newcommand\nsubsection{%
+ \par\vspace{\GostBeforNoTitleSkip}%
+ \refstepcounter{subsection}\thesubsection%
+ \hspace{\GostHTitleSpace}%
+}
+\newcommand*{\npara}[1]{\nsubsection\label{#1}}
+\newcounter{subsubsection}[subsection]
+\renewcommand\thesubsubsection{\thesubsection.\@arabic\c@subsubsection}
+\newcommand\subsubsection{%
+ \@startsection{subsubsection}{3}%
+ {\GostTitleIndent}{\GostBeforTitleSkip}{\GostAfterTitleSkip}%
+ {\GostTitleStyle}%
+}
+\newcommand*\asubpara[2]{\subsubsection{#2\label{#1}}}
+\newcommand\nsubsubsection{%
+ \par\vspace{\GostBeforNoTitleSkip}%
+ \refstepcounter{subsubsection}\thesubsubsection%
+ \hspace{\GostHTitleSpace}%
+}
+\newcommand*\nsubpara[1]{\nsubsubsection\label{#1}}
+\newcounter {paragraph}[subsubsection]
+\newcounter {subparagraph}[paragraph]
+\renewcommand\theparagraph    {}
+\renewcommand\thesubparagraph {}
+\newcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                    {3.25ex \@plus1ex \@minus.2ex}%
+                                    {-1em}%
+                                    {\normalfont\normalsize\bfseries}}
+\newcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+                                       {3.25ex \@plus1ex \@minus .2ex}%
+                                       {-1em}%
+                                       {\normalfont\normalsize\bfseries}}
+\RequirePackage{titlesec}
+\newcommand\ttl{\vspace{\Gost@TitleDropSkip}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{4} %
+\RequirePackage{xstring}
+\newcommand\Gost@Font@Warning[1]{#1 font(s) not found. Switching to default}
+\newif\ifInvisibleDashes
+\InvisibleDashesfalse
+\ifPDFTeX
+  \lccode`\-=`\-
+  \defaulthyphenchar=127
+  \RequirePackage{cmap}%
+  \RequirePackage[T2A]{fontenc}%
+  \RequirePackage[utf8]{inputenc}%
+  \RequirePackage[english,russian]{babel}%
+  \RequirePackage{ucs}%
+  \InvisibleDashestrue
+  \IfStrEq{\Gost@fonts}{times}{
+   \IfFileExists{cyrtimes.sty}{
+    \RequirePackage{cyrtimespatched}
+    \InvisibleDashesfalse
+   }{
+    \@latex@warning{\Gost@Font@Warning{Cyrtimes}}
+   }}{}
+  \IfStrEq{\Gost@fonts}{pscyr}{
+   \IfFileExists{pscyr.sty}{
+    \RequirePackage[math]{pscyr}
+    \InvisibleDashesfalse
+   }{
+    \@latex@warning{\Gost@Font@Warning{Pscyr}}
+   }}{}
+  \usepackage{upquote}
+  \def\cyrillicfonttt{\fontfamily{\ttdefault}\selectfont}
+  \def\cyrillicfont{\fontfamily{\rmdefault}\selectfont}
+  \def\cyrillicfontsf{\fontfamily{\sfdefault}\selectfont}
+\else
+   \def\IfNoFont#1#2#3{
+   \count255=\interactionmode
+   \suppressfontnotfounderror1
+   \batchmode
+   \def\myfont{#1}
+   \font\foo="\myfont"\space at 10pt
+   \interactionmode=\count255
+   \ifx\foo\nullfont#2\else#3\fi
+   }
+  \RequirePackage{fontspec}
+  \RequirePackage{xecyr}
+  \providecommand*{\sectionformat}{}%
+  \providecommand*{\subsectionformat}{}%
+  \providecommand*{\subsubsectionformat}{}%
+  \providecommand*{\paragraphformat}{}%
+  \providecommand*{\subparagraphformat}{}%
+  \RequirePackage{polyglossia}
+  \defaultfontfeatures{Scale=MatchLowercase, Ligatures=TeX, Mapping=tex-text} %
+  \setmainlanguage[babelshorthands=true]{russian} %
+  \setotherlanguage{english}
+  \newcommand\Gost@use@cm@main{
+   \setmainfont[
+    BoldFont = cmunbx.otf,
+    ItalicFont = cmunti.otf,
+    BoldItalicFont = cmunbi.otf]
+    {cmunrm.otf}
+    \newfontfamily\cyrillicfont{cmunrm.otf}[ %
+    BoldFont = cmunbx.otf,
+    ItalicFont = cmunti.otf,
+    BoldItalicFont = cmunbi.otf]
+  }
+  \newcommand\Gost@use@cm@sans{
+   \setsansfont[
+    BoldFont = cmunsx.otf,
+    ItalicFont = cmunsi.otf,
+    BoldItalicFont = cmunso.otf]
+    {cmunss.otf}
+    \newfontfamily{\cyrillicfontsf}{cmunss.otf}[ %
+    BoldFont = cmunsx.otf,
+    ItalicFont = cmunsi.otf,
+    BoldItalicFont = cmunso.otf]
+  }
+  \newcommand\Gost@use@cm@mono{
+   \setmonofont[
+    BoldFont = cmuntb.otf,
+    ItalicFont = cmunit.otf,
+    BoldItalicFont = cmuntx.otf]
+    {cmuntt.otf}
+    \newfontfamily{\cyrillicfonttt}{cmuntt.otf}[ %
+    BoldFont = cmuntb.otf,
+    ItalicFont = cmunit.otf,
+    BoldItalicFont = cmuntx.otf]
+    \defaultfontfeatures{}
+    \newfontfamily\cyrillicfontttnoftr{cmuntt.otf}[
+    NFSSFamily = cyrillicfontttnoftr,
+    BoldFont = cmuntb.otf,
+    ItalicFont = cmunit.otf,
+    BoldItalicFont = cmuntx.otf]
+  }
+  \IfStrEq{\Gost@fonts}{times}{
+  \IfNoFont{Times New Roman}{
+    \@latex@warning{\Gost@Font@Warning{Times New Roman}}
+    \Gost@use@cm@main
+  }{
+    \setmainfont{Times New Roman}
+    \newfontfamily\cyrillicfont{Times New Roman}%
+  }
+  \IfNoFont{Arial}{
+    \@latex@warning{\Gost@Font@Warning{Arial}}
+    \Gost@use@cm@sans
+  }{
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfontsf{Arial}
+  }
+  \IfNoFont{Courier New}{
+    \@latex@warning{\Gost@Font@Warning{Courier New}}
+    \Gost@use@cm@mono
+  }{
+    \setmonofont{Courier New}
+    \newfontfamily\cyrillicfonttt{Courier New}
+    \defaultfontfeatures{}
+    \newfontfamily\cyrillicfontttnoftr{Courier New}[
+    NFSSFamily = cyrillicfontttnoftr
+    ]
+  }}{}
+  \IfStrEq{\Gost@fonts}{astra}{
+  \IfNoFont{PT Astra Serif}{
+    \@latex@warning{\Gost@Font@Warning{PT Astra Serif}}
+    \Gost@use@cm@main
+  }{
+    \setmainfont{PT Astra Serif}
+    \newfontfamily\cyrillicfont{PT Astra Serif}[Script = Cyrillic] %
+  }
+  \IfNoFont{PT Astra Sans}{
+    \@latex@warning{\Gost@Font@Warning{PT Astra Sans}}
+    \Gost@use@cm@sans
+  }{
+    \setsansfont{PT Astra Sans}
+    \newfontfamily\cyrillicfontsf{PT Astra Sans}[Script = Cyrillic] %
+  }
+  \IfNoFont{Liberation Mono}{
+    \@latex@warning{\Gost@Font@Warning{Liberation Mono}}
+    \Gost@use@cm@mono
+  }{
+    \setmonofont{Liberation Mono}
+    \newfontfamily\cyrillicfonttt{Liberation Mono}[Script = Cyrillic] %
+    \defaultfontfeatures{}
+    \newfontfamily\cyrillicfontttnoftr{Liberation Mono}[
+    Script = Cyrillic,
+    NFSSFamily = cyrillicfontttnoftr
+    ]
+  }}{}
+  \IfStrEq{\Gost@fonts}{cm}{
+    \Gost@use@cm@main
+    \Gost@use@cm@sans
+    \Gost@use@cm@mono
+  }{}
+  \addto\russian@capsformat{
+    \def\postchapter{\@aftersepkern}
+    \def\postsection{\@aftersepkern}
+    \def\postsubsection{\@aftersepkern}
+    \def\postsubsubsection{\@aftersepkern}
+    \def\postparagraph{\@aftersepkern}
+    \def\postsubparagraph{\@aftersepkern}
+  }
+  \def\cyrdash{%
+    \resizebox*{.8em}{\height}{---}%
+  }
+\fi
+\RequirePackage{flafter}
+\newlength{\GostItemGap}
+\newlength{\GostItemIndent}
+\newlength{\GostItemNestedIndent}
+\newcommand\Gost@List{%
+    \setlength{\itemsep}{.5\parskip}%
+    \setlength{\topsep}{0mm}%
+    \setlength{\partopsep}{0mm}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\parsep}{\parskip}%
+    \setlength{\leftmargin}{0mm}%
+    \setlength{\itemindent}{\GostItemIndent}%
+    \setlength{\labelsep}{2\GostItemGap}%
+}
+\newcommand\Gost@NestedList{%
+    \setlength{\itemsep}{.5\parskip}%
+    \setlength{\topsep}{0mm}%
+    \setlength{\partopsep}{\parskip}%
+    \setlength{\listparindent}{1.5em}%
+    \setlength{\parsep}{\parskip}%
+    \setlength{\leftmargin}{\GostItemNestedIndent}%
+    \setlength{\itemindent}{0mm}%
+    \setlength{\labelsep}{2\GostItemGap}%
+}
+\ifdefined\if@gost@uni@ode
+  \PackageError{G2-105}{if@gost@uni@ode already defined.\MessageBreak
+    Please contact author of G2-105.sty}
+  \relax
+\fi
+\newif\if@gost@uni@ode
+\ifdefined\luatexversion \@gost@uni@odetrue \else
+\ifdefined\XeTeXrevision \@gost@uni@odetrue \fi\fi
+\def\Asbuk#1{\expandafter\gost@russian@Alph\csname c@#1\endcsname}
+\if@gost@uni@ode
+  \def\gost@russian@Alph#1{\ifcase#1\or
+    А\or Б\or В\or Г\or Д\or Е\or Ж\or
+    И\or К\or Л\or М\or Н\or
+    П\or Р\or С\or Т\or У\or Ф\or Х\or
+    Ц\or Ш\or Щ\or Э\or Ю\or Я\else\@ctrerr\fi}
+\else
+  \def\gost@russian@Alph#1{\ifcase#1\or
+    \CYRA\or\CYRB\or\CYRV\or\CYRG\or\CYRD\or\CYRE\or\CYRZH\or
+    \CYRI\or\CYRK\or\CYRL\or\CYRM\or\CYRN\or
+    \CYRP\or\CYRR\or\CYRS\or\CYRT\or\CYRU\or\CYRF\or\CYRH\or
+    \CYRC\or\CYRSH\or\CYRSHCH\or\CYREREV\or\CYRYU\or
+    \CYRYA\else\@ctrerr\fi}
+\fi
+\def\asbuk#1{\expandafter\gost@russian@alph\csname c@#1\endcsname}
+\if@gost@uni@ode
+  \def\gost@russian@alph#1{\ifcase#1\or
+    а\or б\or в\or г\or д\or е\or ж\or
+    и\or к\or л\or м\or н\or
+    п\or р\or с\or т\or у\or ф\or х\or
+    ц\or ш\or щ\or э\or ю\or я\else\@ctrerr\fi}
+\else
+  \def\gost@russian@alph#1{\ifcase#1\or
+    \cyra\or\cyrb\or\cyrv\or\cyrg\or\cyrd\or\cyre\or\cyrzh\or
+    \cyri\or\cyrk\or\cyrl\or\cyrm\or\cyrn\or
+    \cyrp\or\cyrr\or\cyrs\or\cyrt\or\cyru\or\cyrf\or\cyrh\or
+    \cyrc\or\cyrsh\or\cyrshch\or\cyrerev\or\cyryu\or\cyrya\else\@ctrerr\fi}
+\fi
+\renewcommand{\@listI} {\Gost@List}
+\renewcommand{\@listii}{\Gost@NestedList}
+\renewcommand{\@listiii}{\Gost@NestedList}
+\renewcommand{\@listiv}{\Gost@NestedList}
+\setlength\GostItemGap{1mm} %
+\setlength\leftmarginii{0mm}
+\setlength\GostItemIndent{\parindent}
+\setlength\GostItemNestedIndent{\parindent}
+\addtolength\GostItemNestedIndent{0mm}
+\newcommand{\labelitemi}{\cdash---}
+\newcommand{\labelitemii}{\cdash---}
+\newcommand{\labelitemiii}{\cdash---}
+\newcommand{\labelitemiv}{\cdash---}
+\renewcommand\theenumi {\asbuk{enumi}}
+\renewcommand\theenumii{\arabic{enumii}}
+\newcommand\labelenumi{\theenumi)}
+\newcommand\labelenumii{\theenumii)}
+\newcommand\labelenumiii{\cdash---}
+\renewcommand\p@enumii{\theenumi}
+\newcommand*\pref[2]{%
+ перечисление~\ref{#2})~\ref{#1}}
+\newenvironment{description}{%
+ \list{}{%
+  \labelwidth \z@ \leftmargin 0mm%
+  \let\makelabel\abbreviationlabel%
+ }%
+}{%
+ \endlist%
+}
+\newcommand*\abbreviationlabel[1]{\hspace\labelsep #1 \cdash---}%
+\RequirePackage{amssymb} %
+\RequirePackage{amsmath} %
+\RequirePackage{icomma} %
+\input{leqno.clo}       %
+\def\@eqnnum{{\theequation}}%
+\newcommand\EqInChapter{%
+ \@addtoreset{equation}{chapter}%
+ \renewcommand{\theequation}{\thechapter.\arabic{equation}}%
+}
+\renewcommand\leq{\leqslant}
+\renewcommand\geq{\geqslant}
+\RequirePackage[normal,nooneline]{caption}
+\DeclareCaptionLabelSeparator*{emdash}{\space\cdash---\space}
+\captionsetup{labelsep=emdash,aboveskip=10pt,belowskip=0pt,position=bottom}
+\captionsetup[figure]{justification=centering}
+\captionsetup[table]{position=top,aboveskip=5pt,justification=justified}
+\def\fps@figure{bph}
+\def\ftype@figure{1}
+\def\ext@figure{lof}
+\def\fnum@figure{\figurename~\thefigure}
+\newcounter{figure}
+\newenvironment{figure} {\@float   {figure}}{\end@float   }
+\newenvironment{figure*}{\@dblfloat{figure}}{\end@dblfloat}
+\DeclareCaptionLabelFormat{figure}{Рисунок #2}
+\captionsetup[figure]{labelformat=figure}
+\newcommand\PicInChapter{%
+    \@addtoreset{figure}{chapter}%
+    \@figuresonchaptertrue%
+    \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+}
+\newcounter{table}
+\newenvironment{table} {\@float   {table}}{\end@float   }
+\newenvironment{table*}{\@dblfloat{table}}{\end@dblfloat}
+\addto\captionsrussian{\def\tablename{Таблица}}
+\newcommand\TableInChapter{%
+    \@addtoreset{table}{chapter}%
+    \@tablesonchaptertrue%
+    \renewcommand{\thetable}{\thechapter.\arabic{table}}%
+}
+\RequirePackage{longtable} %
+\LTleft=\z@
+\LTright=\fill
+\newcommand*\subcaption[1]{ %
+    \multicolumn{\LT@cols}{p{1\textwidth}}{#1}
+}
+\def\fps@table{bph}
+\def\ftype@table{1}
+\def\ext@table{lot}
+\def\fnum@table{\tablename~\thetable}
+\RequirePackage[perpage,bottom]{footmisc}
+\newcommand\structmatter{%
+    \setcounter{secnumdepth}{-1}%
+    \renewcommand\Gost@ChapterStyle{\Gost@StructChapterStyle}%
+    \setlength\Gost@ChapterIndent{0mm}%
+}
+\newcommand\frontmatter{\structmatter}
+\newcommand\mainmatter{
+    \setcounter{secnumdepth}{4}
+    \renewcommand\Gost@ChapterStyle{\Gost@MainChapterStyle}%
+    \setlength\Gost@ChapterIndent{\Gost@MainChapterIndent}%
+}
+\newcommand\backmatter{\structmatter}
+\newcommand\tableofcontents{\chapter*{\contentsname}\@starttoc{toc}}%
+\newcommand\listoffigures{\chapter*{\listfigurename}\@starttoc{lof}}
+\newcommand\listoftables{\chapter*{\listtablename}\@starttoc{lot}}
+\newcommand{\l@part}   {\@dottedtocline{0}{0mm}{1.6em}}
+\renewcommand*\@dottedtocline[5]{
+    \ifnum #1 > \c@tocdepth \else
+    \addpenalty{-\@highpenalty}%
+    \vskip \z@ \@plus.2\p@
+    \leftskip #2\relax \rightskip \@tocrmarg \parfillskip -\rightskip
+    \parindent #2\relax
+    \interlinepenalty\@M
+    \leavevmode
+    \setlength\@tempdima{#3}%
+    \begingroup
+    \parindent \z@ \rightskip \@pnumwidth
+    \parfillskip -\@pnumwidth
+    \leavevmode %
+    \advance\leftskip\@tempdima
+    \hskip -\leftskip
+    \@chapapp\hspace{.5em}#4\nobreak\dotfill \nobreak\hb@xt@\@pnumwidth{\hss #5}\par
+    \penalty\@highpenalty
+    \endgroup
+    \fi
+}
+\newcommand{\l@chapter}        {\@dottedtocline{1}{0mm}{1em}}
+\newcommand{\l@section}        {\@dottedtocline{2}{.8em}{2em}}
+\newcommand{\l@subsection}     {\@dottedtocline{3}{1.6em}{2.7em}}
+\newcommand{\l@subsubsection}  {\@dottedtocline{4}{2.4em}{3.5em}}
+\newcommand{\l@paragraph}      {\@dottedtocline{5}{3.2em}{4.8em}}
+\newcommand{\l@subparagraph}   {\@dottedtocline{6}{5.0em}{4.8em}}
+\newcommand*{\l@figure}        {\@dottedtocline{1}{1.5em}{2.3em}}
+\newcommand*{\l@table}         {\@dottedtocline{1}{1.5em}{2.3em}}
+\newcommand\@tocrmarg{2.55em} %
+\newcommand\@dotsep{4.5}      %
+\linespread{\Gost@LineSpread} %
+\newif\ifGost@HaveAppendices
+\Gost@HaveAppendicesfalse
+\newcommand\appendix{\par
+    \setcounter{secnumdepth}{4}
+    \Gost@HaveAppendicestrue
+    \setcounter{chapter}{0}%
+    \setcounter{section}{0}%
+    \EqInChapter\PicInChapter\TableInChapter%
+    \renewcommand\@chapapp{\appendixname}%
+    \gdef\thechapter{\Asbuk{chapter}}%
+    \renewcommand\Gost@ChapterStyle{\Gost@StructChapterStyle}%
+    \setlength\Gost@ChapterIndent{0mm}%
+    \let\@sect\Gost@old@sect%
+\renewcommand\@makechapterhead[1]{%
+  {\parindent \z@ \centering \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \GostTitleStyle\Gost@ChapterStyle \@chapapp\space\thechapter%
+    \fi
+    \par
+    \interlinepenalty\@M
+    \Gost@ChapterStyle{##1}\par\nobreak
+    \vspace{\GostAfterTitleSkip}
+  }}
+\gdef\@chapter[##1]##2{\ifnum \c@secnumdepth >\m@ne
+                         \refstepcounter{chapter}%
+                         \typeout{\@chapapp\space\thechapter.}%
+                         \addcontentsline{toc}{chapter}%
+                         {\@chapapp\space\protect\numberline{\thechapter}##1}%
+                    \else
+                      \addcontentsline{toc}{chapter}{##1}%
+                    \fi
+                    \chaptermark{##1}%
+                    \addtocontents{lof}{\protect\addvspace{10\p@}}%
+                    \addtocontents{lot}{\protect\addvspace{10\p@}}%
+                      \@makechapterhead{##2}%
+                      \@afterheading
+                    }
+}
+\AtBeginDocument{%
+ \pagestyle{plain}%
+}
+\newcounter{biblio}
+\setcounter{biblio}{0}
+\newdimen\bibindent
+\newenvironment{thebibliography}[1]{
+ \chapter{\bibname}%
+ \list{\@biblabel{\@arabic\c@biblio}}%
+      {\settowidth\labelwidth{\@biblabel{#1}}%
+       \leftmargin\labelwidth
+       \advance\leftmargin\labelsep
+       \@openbib@code
+       \usecounter{biblio}%
+       \let\p@enumiv\@empty
+       \renewcommand\thebiblio{\@arabic\c@biblio}}%
+ \sloppy\clubpenalty4000\widowpenalty4000%
+ \sfcode`\.\@m
+}{
+ \def\@noitemerr
+ {\@latex@warning{Empty `thebibliography' environment}}%
+ \endlist
+}
+\renewcommand\@biblabel{}%
+\setlength\bibindent{1.5em}
+\renewcommand*{\@biblabel}[1]{\hfill#1.}
+\newenvironment{theindex}{
+                \columnseprule \z@
+                \columnsep 35\p@
+                \twocolumn[\@makeschapterhead{\indexname}]%
+                \parindent\z@
+                \parskip\z@ \@plus .3\p@\relax
+                \let\item\@idxitem}
+               {\onecolumn}
+\newcommand\newblock{\hskip .11em\@plus.33em\@minus.07em}
+\let\@openbib@code\@empty
+\newcommand\@idxitem{\par\hangindent 40\p@}
+\newcommand\subitem{\@idxitem \hspace*{20\p@}}
+\newcommand\subsubitem{\@idxitem \hspace*{30\p@}}
+\newcommand\indexspace{\par \vskip 10\p@ \@plus5\p@ \@minus3\p@\relax}
+\righthyphenmin=2
+\unitlength=1mm
+\clubpenalty=10000
+\widowpenalty=10000
+\@beginparpenalty -\@lowpenalty
+\@endparpenalty   -\@lowpenalty
+\@itempenalty     -\@lowpenalty
+\skip\@mpfootins = \skip\footins
+\newenvironment{quote}
+               {\list{}{\rightmargin\leftmargin}%
+                \item\relax}
+               {\endlist}
+\DeclareOldFontCommand{\rm}{\rmfamily}{\mathrm}
+\DeclareOldFontCommand{\sf}{\sffamily}{\mathsf}
+\DeclareOldFontCommand{\tt}{\ttfamily}{\mathtt}
+\DeclareOldFontCommand{\bf}{\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\itshape}{\mathit}
+\DeclareOldFontCommand{\sl}{\slshape}{\@nomath\sl}
+\DeclareOldFontCommand{\sc}{\scshape}{\@nomath\sc}
+\DeclareRobustCommand*\cal{\@fontswitch\relax\mathcal}
+\DeclareRobustCommand*\mit{\@fontswitch\relax\mathnormal}
+\newcommand\nobreakingbeforechapters{
+\makeatletter
+\@breakingbeforechapterfalse%
+\makeatother
+}
+\newcommand\breakingbeforechapters{
+\makeatletter
+\@breakingbeforechaptertrue%
+\makeatother
+}
+\def\BibUrl{\url}
+\newcommand\AfterHyperrefFix{%
+ \makeatletter
+ \let\Gost@old@sect\@sect
+ \def\@sect##1##2##3##4##5##6[##7]##8{%
+   \Gost@old@sect{##1}{##2}{##3}{##4}{##5}{}[{##7}]{%
+     ##6{##8}%
+   }%
+ }
+ \makeatother
+}
+\def\FixBibliographyCyrdash{
+  \let\Gost@old@thebibliography\thebibliography
+  \renewenvironment{thebibliography}[1]{%
+    \let\Gost@old@ProvideTextCommandDefault\ProvideTextCommandDefault%
+    \let\ProvideTextCommandDefault\@gobbletwo%
+    \begin{Gost@old@thebibliography}{##1}%
+  }{
+    \end{Gost@old@thebibliography}%
+    \let\ProvideTextCommandDefault\Gost@old@ProvideTextCommandDefault%
+  }
+}
+\newcommand\MakeDashesBold{
+  \usepackage{trimclip}
+  \makeatletter
+  \let\Gost@old@cyrdash\cyrdash
+  \def\cyrdash{%
+    \ifdim\f@size pt>13pt%
+       \clipbox{0pt}{\hbox to .8em{\textbf{\Gost@old@cyrdash\hss}}}%
+    \else%
+       \Gost@old@cyrdash%
+    \fi%
+  }
+  \FixBibliographyCyrdash
+  \makeatother
+}
+\ifXeTeX
+\FixBibliographyCyrdash
+\fi
