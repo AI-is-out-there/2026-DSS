@@ -1,0 +1,37 @@
+% Load in the preamble of an article document, using XeLaTeX.
+\usepackage[a4paper,left=3cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\linespread{1.5}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.5}
+
+% Match Word's 14-point typography, including captions and the contents.
+\renewcommand{\normalsize}{\fontsize{14bp}{16.8bp}\selectfont}
+\let\small\normalsize
+\let\footnotesize\normalsize
+\let\Large\normalsize
+\let\large\normalsize
+\AtBeginDocument{\normalsize}
+
+\titleformat{\section}{\normalfont\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing{\section}{0pt}{0pt}{0pt}
+\titlespacing{\subsection}{0pt}{0pt}{0pt}
+\captionsetup{font=normalsize,justification=centering}
