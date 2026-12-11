@@ -1,0 +1,251 @@
+{
+  "target_ppm": 1000.0,
+  "calibration_budget_kwh": 1.2,
+  "minutes_per_scenario": 120,
+  "calibration": {
+    "threshold": {
+      "minutes_over": 0,
+      "excess_ppm_min": 0.0,
+      "energy_kwh": 1.1409166666666666,
+      "peak_ppm": 992.8723886009354,
+      "switches": 58
+    },
+    "fuzzy": {
+      "minutes_over": 1,
+      "excess_ppm_min": 3.0715125644650243,
+      "energy_kwh": 1.1835,
+      "peak_ppm": 1003.071512564465,
+      "switches": 55
+    }
+  },
+  "centers_ppm": {
+    "threshold": 850,
+    "fuzzy": 820
+  },
+  "results": [
+    {
+      "scenario": "class",
+      "label": "Обычная пара",
+      "method": "fixed",
+      "minutes_over": 40,
+      "excess_ppm_min": 2238.1441471599064,
+      "energy_kwh": 0.28,
+      "peak_ppm": 1090.753899720781,
+      "switches": 0
+    },
+    {
+      "scenario": "class",
+      "label": "Обычная пара",
+      "method": "threshold",
+      "minutes_over": 0,
+      "excess_ppm_min": 0.0,
+      "energy_kwh": 0.31825,
+      "peak_ppm": 955.3932251124304,
+      "switches": 21
+    },
+    {
+      "scenario": "class",
+      "label": "Обычная пара",
+      "method": "fuzzy",
+      "minutes_over": 0,
+      "excess_ppm_min": 0.0,
+      "energy_kwh": 0.3255,
+      "peak_ppm": 946.8015849578809,
+      "switches": 22
+    },
+    {
+      "scenario": "burst",
+      "label": "Резкое заполнение",
+      "method": "fixed",
+      "minutes_over": 75,
+      "excess_ppm_min": 13154.155627016191,
+      "energy_kwh": 0.28,
+      "peak_ppm": 1207.205684280121,
+      "switches": 0
+    },
+    {
+      "scenario": "burst",
+      "label": "Резкое заполнение",
+      "method": "threshold",
+      "minutes_over": 2,
+      "excess_ppm_min": 6.839612188352248,
+      "energy_kwh": 0.4175,
+      "peak_ppm": 1003.8760863068283,
+      "switches": 20
+    },
+    {
+      "scenario": "burst",
+      "label": "Резкое заполнение",
+      "method": "fuzzy",
+      "minutes_over": 1,
+      "excess_ppm_min": 0.0007102721290266345,
+      "energy_kwh": 0.43091666666666667,
+      "peak_ppm": 1000.000710272129,
+      "switches": 18
+    },
+    {
+      "scenario": "break",
+      "label": "Пара, перемена, пара",
+      "method": "fixed",
+      "minutes_over": 62,
+      "excess_ppm_min": 5996.342569849811,
+      "energy_kwh": 0.28,
+      "peak_ppm": 1173.7386714112251,
+      "switches": 0
+    },
+    {
+      "scenario": "break",
+      "label": "Пара, перемена, пара",
+      "method": "threshold",
+      "minutes_over": 8,
+      "excess_ppm_min": 89.66700272498451,
+      "energy_kwh": 0.39808333333333334,
+      "peak_ppm": 1023.6566084128251,
+      "switches": 23
+    },
+    {
+      "scenario": "break",
+      "label": "Пара, перемена, пара",
+      "method": "fuzzy",
+      "minutes_over": 0,
+      "excess_ppm_min": 0.0,
+      "energy_kwh": 0.414,
+      "peak_ppm": 997.000511671951,
+      "switches": 25
+    },
+    {
+      "scenario": "partial",
+      "label": "Неполная группа",
+      "method": "fixed",
+      "minutes_over": 0,
+      "excess_ppm_min": 0.0,
+      "energy_kwh": 0.28,
+      "peak_ppm": 937.8799906214176,
+      "switches": 0
+    },
+    {
+      "scenario": "partial",
+      "label": "Неполная группа",
+      "method": "threshold",
+      "minutes_over": 0,
+      "excess_ppm_min": 0.0,
+      "energy_kwh": 0.25433333333333336,
+      "peak_ppm": 875.0585025643857,
+      "switches": 19
+    },
+    {
+      "scenario": "partial",
+      "label": "Неполная группа",
+      "method": "fuzzy",
+      "minutes_over": 0,
+      "excess_ppm_min": 0.0,
+      "energy_kwh": 0.25558333333333333,
+      "peak_ppm": 869.0871101358354,
+      "switches": 18
+    }
+  ],
+  "totals": {
+    "fixed": {
+      "minutes_over": 177,
+      "excess_ppm_min": 21388.64234402591,
+      "energy_kwh": 1.12,
+      "peak_ppm": 1207.205684280121,
+      "switches": 0
+    },
+    "threshold": {
+      "minutes_over": 10,
+      "excess_ppm_min": 96.50661491333676,
+      "energy_kwh": 1.3881666666666668,
+      "peak_ppm": 1023.6566084128251,
+      "switches": 83
+    },
+    "fuzzy": {
+      "minutes_over": 1,
+      "excess_ppm_min": 0.0007102721290266345,
+      "energy_kwh": 1.426,
+      "peak_ppm": 1000.000710272129,
+      "switches": 83
+    }
+  },
+  "noise_robustness": {
+    "repetitions": 60,
+    "noise_sd_ppm": 8.0,
+    "fuzzy_better": 26,
+    "equal": 5,
+    "fuzzy_worse": 29,
+    "median_minutes_saved_by_fuzzy": 0.0,
+    "min_minutes_saved_by_fuzzy": -16,
+    "max_minutes_saved_by_fuzzy": 17,
+    "median_fuzzy_energy_change_pct": 2.025755065705004,
+    "min_fuzzy_energy_change_pct": 0.6987258528565743,
+    "max_fuzzy_energy_change_pct": 4.948441389119362
+  },
+  "sensitivity": [
+    {
+      "budget_kwh": 1.0,
+      "method": "threshold",
+      "center_ppm": 930,
+      "calibration_energy_kwh": 0.9904999999999999,
+      "minutes_over": 94,
+      "excess_ppm_min": 3104.0627045433357,
+      "energy_kwh": 1.2486666666666666,
+      "peak_ppm": 1092.9937535165182,
+      "switches": 86
+    },
+    {
+      "budget_kwh": 1.0,
+      "method": "fuzzy",
+      "center_ppm": 930,
+      "calibration_energy_kwh": 0.9723333333333334,
+      "minutes_over": 85,
+      "excess_ppm_min": 2418.172544819639,
+      "energy_kwh": 1.2391666666666667,
+      "peak_ppm": 1062.8672001376503,
+      "switches": 88
+    },
+    {
+      "budget_kwh": 1.1,
+      "method": "threshold",
+      "center_ppm": 880,
+      "calibration_energy_kwh": 1.09325,
+      "minutes_over": 32,
+      "excess_ppm_min": 386.4447603785743,
+      "energy_kwh": 1.3495,
+      "peak_ppm": 1047.1693031040722,
+      "switches": 83
+    },
+    {
+      "budget_kwh": 1.1,
+      "method": "fuzzy",
+      "center_ppm": 860,
+      "calibration_energy_kwh": 1.07775,
+      "minutes_over": 28,
+      "excess_ppm_min": 211.33757703396986,
+      "energy_kwh": 1.3594166666666667,
+      "peak_ppm": 1019.0169669773495,
+      "switches": 87
+    },
+    {
+      "budget_kwh": 1.3,
+      "method": "threshold",
+      "center_ppm": 850,
+      "calibration_energy_kwh": 1.1409166666666666,
+      "minutes_over": 10,
+      "excess_ppm_min": 96.50661491333676,
+      "energy_kwh": 1.3881666666666668,
+      "peak_ppm": 1023.6566084128251,
+      "switches": 83
+    },
+    {
+      "budget_kwh": 1.3,
+      "method": "fuzzy",
+      "center_ppm": 800,
+      "calibration_energy_kwh": 1.2308333333333334,
+      "minutes_over": 0,
+      "excess_ppm_min": 0.0,
+      "energy_kwh": 1.4643333333333333,
+      "peak_ppm": 997.5181191996903,
+      "switches": 83
+    }
+  ]
+}
