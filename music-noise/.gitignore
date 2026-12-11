@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.DS_Store
+*.aux
+*.log
+*.toc
+*.xdv
+*.out

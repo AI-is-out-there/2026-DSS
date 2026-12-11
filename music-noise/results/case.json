@@ -1,0 +1,13 @@
+{
+  "track": "038900",
+  "seconds": "5",
+  "start_sample": "184320",
+  "noise": "white",
+  "snr_db": "0",
+  "repeat": "0",
+  "processing": "wavelet",
+  "raw_predicted": "038900",
+  "filtered_predicted": "",
+  "si_sdr_input_db": 0.01739,
+  "si_sdr_filtered_db": 6.13691
+}
