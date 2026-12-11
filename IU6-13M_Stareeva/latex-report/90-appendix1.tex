@@ -1,0 +1,12 @@
+\chapter{Запуск эксперимента}
+\label{app:run}
+Для воспроизведения эксперимента необходимо скачать MIT-BIH версии 1.0.0 с PhysioNet и распаковать архив в каталог \texttt{data/}. В Linux из корневого каталога проекта необходимо выполнить команды, приведённые в листинге~\ref{lst:run}.
+\begin{lstlisting}[language=bash,style=simplecode,basicstyle=\ttfamily\footnotesize,columns=fullflexible,caption={Запуск эксперимента},label=lst:run]
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python code/experiment.py --data data
+\end{lstlisting}
+Для запуска в Jupyter открыть файл \path{code/experiment.ipynb}, указать путь к распакованной базе и выполнить все ячейки. Результаты эксперимента сохраняются в \texttt{results.json}, рисунки --- в каталоге \texttt{figures/}. Перед пересборкой отчёта обновить рисунки в \path{latex-report/figures/}, если вычисления изменились.
+
+\label{rpz:lastpage}
