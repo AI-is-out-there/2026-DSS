@@ -1,0 +1,76 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{fontspec,polyglossia,booktabs,tikz}
+\setdefaultlanguage{russian}
+\setsansfont{Arial}
+\definecolor{ink}{HTML}{123E56}
+\definecolor{hot}{HTML}{BD4A23}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\begin{document}
+\begin{frame}[plain]
+{\small МГТУ им. Н. Э. Баумана \hfill Коллоквиум}\par\vspace{11mm}
+{\LARGE\bfseries Обнаружение зонального перегрева в серверном зале}\par\vspace{4mm}
+Как показания соседних стоек меняют решение дежурного инженера\par\vspace{9mm}
+{\small Н. А. Соболев, ИУ6-13М \hfill 2026}
+\end{frame}
+\begin{frame}{Где инженеру начинать проверку?}
+\begin{columns}[c,onlytextwidth]
+\column{.48\textwidth}
+\begin{tikzpicture}[x=.61cm,y=.73cm]
+\foreach \x in {0,...,7}{\foreach \y in {0,...,2}{\draw[ink!50,fill=ink!7] (\x,\y) rectangle +(.84,.80);}}
+\foreach \x/\y in {3/1,4/1}{\fill[hot] (\x,\y) rectangle +(.84,.80);}
+\end{tikzpicture}
+
+{\small План зала. Цветом выделены две соседние стойки с превышением.}
+\column{.47\textwidth}
+Датчик показывает 29~°C. Одного значения мало, чтобы выбрать действие.\par\vspace{4mm}
+Проверить охлаждение ряда или измерить температуру у одной стойки?
+\end{columns}
+\end{frame}
+\begin{frame}{Как система выбирает действие}
+Каждые пять минут система сопоставляет температуры 24 стоек. Соседи на плане имеют общую сторону.\par\vspace{5mm}
+\begin{tabular}{@{}p{.46\textwidth}p{.47\textwidth}@{}}
+\toprule
+Показания за один интервал & Действие дежурного\\
+\midrule
+У стойки и хотя бы у одного соседа выше 27~°C & Проверить охлаждение зоны\\[2mm]
+Только у стойки выше 27~°C & Выполнить контрольный замер у стойки\\
+\bottomrule
+\end{tabular}
+\end{frame}
+\begin{frame}{Четыре сценария на одном плане зала}
+500 независимых снимков на сценарий. Сравнение ведётся по одной случайно выбранной стойке в каждом снимке.\par\vspace{4mm}
+\begin{tabular}{@{}lp{.64\textwidth}@{}}
+\toprule
+Сценарий & Условие моделирования\\
+\midrule
+Штатный режим & Фон 23~°C, стандартное отклонение 1~°C\\
+Смещение датчика & Показание завышено на 4--9~°C\\
+Зональный нагрев & Стойка теплее на 4--9~°C, соседи на 2--6~°C\\
+Локальный нагрев & Теплее только одна стойка, на 4--9~°C\\
+\bottomrule
+\end{tabular}
+\end{frame}
+\begin{frame}{Цена подтверждения соседним датчиком}
+Число зональных тревог на 500 снимков каждого сценария\par\vspace{4mm}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Сценарий & Один датчик & С учётом соседей\\
+\midrule
+Штатный режим & 0 & 0\\
+Смещение датчика & 461 & 0\\
+Зональный нагрев & 460 & \textcolor{hot}{\textbf{390}}\\
+Локальный нагрев & 461 & 0\\
+\bottomrule
+\end{tabular}\par\vspace{4mm}
+При зональном нагреве 70 превышений остались без подтверждения. Полнота снизилась с 92 до 78\,\%.
+\end{frame}
+\begin{frame}{Одиночное превышение требует проверки}
+{\large\bfseries Совпадение у соседей даёт основание обследовать зону охлаждения.}\par\vspace{5mm}
+Когда нагрелась одна стойка, её показания могут выглядеть так же, как при неисправном датчике. Причину уточняет дежурный независимым замером.\par\vspace{5mm}
+Следующий шаг исследования --- сверить решения с журналом инцидентов и проверить, какие стойки действительно связаны общим потоком воздуха.
+\end{frame}
+\end{document}

@@ -1,0 +1,5 @@
+"scenario","snapshots","single_sensor","with_neighbours"
+"normal","500","0","0"
+"bias","500","461","0"
+"zone","500","460","390"
+"local","500","461","0"
